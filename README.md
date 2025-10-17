@@ -1,14 +1,14 @@
 # React Monitoring Kit
 
-Biblioteca React para captura e monitoramento de erros que quebram a aplicação.
+React library for capturing and monitoring application-breaking errors.
 
-## Instalação
+## Installation
 
 ```bash
 npm install react-monitoring-kit
 ```
 
-## Uso básico
+## Basic Usage
 
 ```tsx
 import { ErrorMonitoringProvider } from 'react-monitoring-kit';
@@ -18,10 +18,10 @@ function App() {
     <ErrorMonitoringProvider
       config={{
         onError: (errorDetails) => {
-          // Enviar para seu serviço de logging
-          console.log('Erro capturado:', errorDetails);
+          // Send to your logging service
+          console.log('Error captured:', errorDetails);
           
-          // Exemplo: enviar para API
+          // Example: send to API
           fetch('/api/log-error', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -30,24 +30,24 @@ function App() {
         },
       }}
     >
-      <SuaAplicacao />
+      <YourApp />
     </ErrorMonitoringProvider>
   );
 }
 ```
 
-## Recursos
+## Features
 
-- 🎯 Captura erros que quebram componentes React
-- 📊 Extrai informações detalhadas (stack trace, componente, URL, linha, arquivo)
-- 🔧 Contexto customizável
-- 🚀 TypeScript first
-- 📦 Zero dependências obrigatórias (exceto React)
-- 🛣️ Suporte opcional para React Router
+- Captures errors that break React components
+- Extracts detailed information (stack trace, component, URL, line, file)
+- Customizable context
+- TypeScript first
+- Zero required dependencies (except React)
+- Optional React Router support
 
-## Uso avançado
+## Advanced Usage
 
-### Com React Router
+### With React Router
 
 ```tsx
 import { ErrorMonitoringProvider, useRouteTracking } from 'react-monitoring-kit';
@@ -63,21 +63,21 @@ function App() {
     <ErrorMonitoringProvider
       config={{
         onError: (errorDetails) => {
-          // errorDetails.additionalContext.route terá informações da rota
-          console.log('Erro na rota:', errorDetails.additionalContext?.route);
+          // errorDetails.additionalContext.route will have route information
+          console.log('Error on route:', errorDetails.additionalContext?.route);
         },
       }}
     >
       <BrowserRouter>
         <RouteTracker />
-        <SuaAplicacao />
+        <YourApp />
       </BrowserRouter>
     </ErrorMonitoringProvider>
   );
 }
 ```
 
-### Adicionando contexto customizado
+### Adding Custom Context
 
 ```tsx
 import { useErrorMonitoring } from 'react-monitoring-kit';
@@ -94,7 +94,7 @@ function UserProfile({ userId }) {
 }
 ```
 
-### Usando ErrorBoundary diretamente
+### Using ErrorBoundary Directly
 
 ```tsx
 import { ErrorBoundary } from 'react-monitoring-kit';
@@ -103,11 +103,11 @@ function App() {
   return (
     <ErrorBoundary
       onError={(errorDetails) => {
-        console.log('Erro:', errorDetails);
+        console.log('Error:', errorDetails);
       }}
-      fallback={<div>Algo deu errado</div>}
+      fallback={<div>Something went wrong</div>}
     >
-      <ComponenteQuePoderDarErro />
+      <ComponentThatMightError />
     </ErrorBoundary>
   );
 }
@@ -117,35 +117,35 @@ function App() {
 
 ### ErrorDetails
 
-Objeto com informações detalhadas do erro:
+Object with detailed error information:
 
 ```typescript
 interface ErrorDetails {
-  // Dados básicos
-  message: string;              // Mensagem do erro
-  name: string;                 // Nome do erro (ex: TypeError)
-  stack?: string;               // Stack trace completo
-  componentStack: string;       // Árvore de componentes React
+  // Basic data
+  message: string;              // Error message
+  name: string;                 // Error name (e.g., TypeError)
+  stack?: string;               // Complete stack trace
+  componentStack: string;       // React component tree
   
-  // Informações estruturadas (NOVO!)
-  sourceFile?: string;          // Arquivo exato onde o erro ocorreu
-  sourceLine?: number;          // Linha exata do erro
-  sourceColumn?: number;        // Coluna exata do erro
-  componentName?: string;       // Nome do componente React que falhou
-  userStack?: string[];         // Stack filtrado (só código do usuário, sem node_modules)
+  // Structured information
+  sourceFile?: string;          // Exact file where the error occurred
+  sourceLine?: number;          // Exact line of the error
+  sourceColumn?: number;        // Exact column of the error
+  componentName?: string;       // Name of the React component that failed
+  userStack?: string[];         // Filtered stack (only user code, no node_modules)
   
-  // Contexto
-  timestamp: Date;              // Quando o erro ocorreu
-  url: string;                  // URL onde o erro aconteceu
-  userAgent: string;            // Navegador do usuário
-  additionalContext?: {         // Contexto adicional customizável
-    route?: object;             // Informações da rota (se usar useRouteTracking)
-    // ... outros contextos adicionados via addContext
+  // Context
+  timestamp: Date;              // When the error occurred
+  url: string;                  // URL where the error happened
+  userAgent: string;            // User's browser
+  additionalContext?: {         // Customizable additional context
+    route?: object;             // Route information (if using useRouteTracking)
+    // ... other contexts added via addContext
   };
 }
 ```
 
-**Exemplo de erro capturado:**
+**Example of captured error:**
 
 ```javascript
 {
@@ -164,7 +164,7 @@ interface ErrorDetails {
 }
 ```
 
-## Licença
+## License
 
 MIT
 

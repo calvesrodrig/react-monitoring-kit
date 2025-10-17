@@ -12,7 +12,6 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
     }
 
     private parseStackLine(line: string): { file: string; line: number; column: number } | null {
-        // Firefox/Safari: getTableData@http://localhost:5173/src/file.tsx:48:9
         const firefoxMatch = line.match(/@(.+):(\d+):(\d+)/);
         if (firefoxMatch) {
             return {
@@ -22,7 +21,6 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
             };
         }
 
-        // Chrome: at getTableData (http://localhost:5173/src/file.tsx:48:9)
         const chromeMatch = line.match(/\((.+):(\d+):(\d+)\)/);
         if (chromeMatch) {
             return {
@@ -32,7 +30,6 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
             };
         }
 
-        // Chrome (formato alternativo): at http://localhost:5173/src/file.tsx:48:9
         const chromeAltMatch = line.match(/at (.+):(\d+):(\d+)/);
         if (chromeAltMatch) {
             return {
