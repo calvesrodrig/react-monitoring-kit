@@ -1,0 +1,45 @@
+{
+  "name": "react-monitoring-kit",
+  "version": "1.1.2",
+  "description": "React error monitoring library for capturing and tracking application errors",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsup src/index.ts --format cjs,esm --dts --sourcemap",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "react",
+    "error-boundary",
+    "error-monitoring",
+    "error-tracking",
+    "react-error",
+    "monitoring"
+  ],
+  "author": "Caio Rodrigues",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/calvesrodrig/react-monitoring-kit"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "react": ">=16.8.0",
+    "react-dom": ">=16.8.0"
+  },
+  "peerDependenciesMeta": {
+    "react-router-dom": {
+      "optional": true
+    }
+  }
+}
